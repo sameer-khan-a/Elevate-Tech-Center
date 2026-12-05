@@ -763,7 +763,7 @@ function ContactSection() {
     {
       label: "Call us",
       eyebrow: "LET'S TALK",
-      description: "Speak with us directly.",
+      description: "Speak with us directly and get started.",
       href: ELEVATE_CONTACT.phone
         ? `tel:${ELEVATE_CONTACT.phone.replace(/[^+0-9]/g, "")}`
         : "",
