@@ -123,45 +123,6 @@ function buildSurveyResponse(goal, interest, stage) {
   };
 }
 
-const roomObjects = {
-  laptop: {
-    eyebrow: "THE SKILL STATION",
-    title: "Build something real.",
-    description:
-      "Learn technology through practical projects, guided practice, and the confidence to create things of your own.",
-    details: ["Programming", "Web development", "AI & technology"],
-    color: "#f97316",
-    icon: Laptop,
-  },
-  book: {
-    eyebrow: "THE BEGINNING",
-    title: "Start wherever you are.",
-    description:
-      "No experience? No problem. Everyone deserves a patient, supportive place to learn from the very beginning.",
-    details: ["Computer basics", "Programming fundamentals", "Beginner learning"],
-    color: "#e879f9",
-    icon: BookOpen,
-  },
-  compass: {
-    eyebrow: "THE CAREER COMPASS",
-    title: "Find your direction.",
-    description:
-      "You don't have to figure out your entire future alone. Let's work through your options and take the next practical step.",
-    details: ["Career guidance", "Resume & portfolio", "Interview readiness"],
-    color: "#22d3ee",
-    icon: Compass,
-  },
-  door: {
-    eyebrow: "WHAT COMES NEXT",
-    title: "Your future is still yours.",
-    description:
-      "Wherever you're starting from, there's room to grow. Let's discover what your next chapter could look like.",
-    details: ["Discover your goals", "Find a learning path", "Take your first step"],
-    color: "#fb923c",
-    icon: ArrowUpRight,
-  },
-}
-
 const learningWorlds = [
   {
     id: "programming",
@@ -496,7 +457,7 @@ function FounderSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-[460px] px-2 py-10 sm:px-6 md:min-h-[590px] md:px-0 md:py-12"
+            className="relative mx-auto w-full max-w-[460px] px-0 py-6 sm:px-6 sm:py-10 md:min-h-[590px] md:px-0 md:py-12"
           >
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/[0.09] blur-[85px]" />
 
@@ -1046,17 +1007,10 @@ function App() {
   const [surveyStep, setSurveyStep] = useState(0)
   const [surveyComplete, setSurveyComplete] = useState(false)
 
-  const [selectedRoomObject, setSelectedRoomObject] = useState(null)
   const [selectedWorld, setSelectedWorld] = useState(null)
 
   const journey = journeys[goal]
   const surveyResponse = surveyComplete ? buildSurveyResponse(goal, interest, stage) : null
-  const activeRoomObject = selectedRoomObject
-    ? roomObjects[selectedRoomObject]
-    : null
-
-  const ActiveRoomIcon = activeRoomObject?.icon
-
   const resetSurvey = () => {
     setGoal("")
     setInterest("")
@@ -1106,7 +1060,7 @@ useEffect(() => {
   return () => clearTimeout(startDelay);
 }, []);
   return (
-    <main className="scroll-smooth min-h-screen overflow-hidden bg-[#090909] text-white selection:bg-orange-500 selection:text-black">
+    <main className="scroll-smooth min-h-screen w-full overflow-x-clip bg-[#090909] text-white selection:bg-orange-500 selection:text-black">
       <style>{`
         .programs-section { background: #0b0b0b; color: #f7f5f2; }
         .programs-noise {
@@ -1321,6 +1275,93 @@ useEffect(() => {
         .program-outcome { border:1px solid rgba(255,255,255,.075); border-radius:12px; padding:11px 12px; background:rgba(255,255,255,.025); transition:transform 240ms ease,border-color 240ms ease,background 240ms ease; }
         .program-outcome:hover { transform:translateX(4px); border-color:color-mix(in srgb,var(--world-accent) 45%,transparent); background:color-mix(in srgb,var(--world-accent) 8%,transparent); }
         @keyframes detailFloat { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+
+        /* Mobile layout pass: keep every section inside the viewport. */
+        @media (max-width: 640px) {
+          html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+          *, *::before, *::after { box-sizing: border-box; }
+          section { max-width: 100%; }
+          img, video, svg { max-width: 100%; }
+
+          nav { gap: 10px; }
+          nav > a:first-child { gap: 9px; }
+          nav > a:first-child > div { width: 42px; height: 42px; flex: 0 0 42px; }
+          nav > a:last-child { padding: 9px 12px; font-size: 11px; }
+          nav > div { gap: clamp(10px, 3vw, 18px); font-size: 10px; }
+          nav > div a { white-space: nowrap; }
+
+          #top { min-height: 760px; min-height: 100svh; padding: 150px 18px 100px; }
+          #top h1 { font-size: clamp(2.35rem, 11vw, 4.2rem); line-height: .98; }
+          #top h1 span { margin-left: 0; }
+          #top p { max-width: 34rem; padding-inline: 8px; font-size: 13px; line-height: 1.8; }
+          #top button { max-width: 100%; padding: 14px 18px; font-size: 12px; }
+
+          #journey { padding: 72px 16px; }
+          #journey > div > div:first-child h2 { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.08; }
+          #journey .rounded-3xl { border-radius: 20px; }
+          #journey .rounded-3xl.p-6 { padding: 20px 16px; }
+          #journey .rounded-3xl.p-6 .flex.items-center.justify-between { gap: 12px; }
+          #journey .rounded-3xl.p-6 .flex.items-center.justify-between p:last-child { text-align: right; font-size: 9px; }
+          #journey button { min-width: 0; overflow-wrap: anywhere; }
+          #journey .mt-8.flex.items-center.justify-between { gap: 12px; }
+          #journey .mt-8.flex.items-center.justify-between button:last-child { padding: 12px 16px; }
+
+
+          #programs { padding: 72px 16px; }
+          #programs > div > div:first-child h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); line-height: 1.08; }
+          #programs .mt-20.grid { margin-top: 42px; gap: 16px; }
+          .program-friendly-card { min-height: 330px !important; padding: 20px !important; border-radius: 20px !important; }
+          .program-friendly-card-content { min-height: 285px !important; }
+          .program-friendly-card-content > div:last-child { max-width: 100%; padding-top: 100px; }
+          .program-friendly-card h3 { font-size: clamp(1.35rem, 6vw, 1.7rem); overflow-wrap: anywhere; }
+          .program-card-image { width: 72%; height: 48%; top: 14px; right: -5px; }
+          .program-detail { border-radius: 20px; }
+          .program-detail-visual { min-height: 270px !important; padding: 22px !important; }
+          .program-detail-image { width: 76%; height: 58%; }
+          .program-detail > div > div:last-child { padding: 22px 18px !important; }
+          .program-chip { padding: 8px 10px; font-size: 10px; }
+          .program-outcome { padding: 10px; font-size: 12px; }
+
+          #founder { padding: 64px 18px; }
+          #founder > div > div:first-child { margin-bottom: 36px; }
+          #founder h2 { font-size: clamp(2.15rem, 9.2vw, 3.4rem); line-height: .98; letter-spacing: -.06em; overflow-wrap: anywhere; }
+          #founder .grid.items-center { gap: 34px; }
+          #founder .grid.grid-cols-2 { gap: 8px; }
+          #founder .grid.grid-cols-2 > div { min-width: 0; padding: 10px; }
+          #founder .grid.grid-cols-2 p:first-child { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+          #founder .grid.grid-cols-2 p:last-child { font-size: 9px; line-height: 1.45; }
+          #founder .mt-20 { margin-top: 56px; }
+          #founder .grid.grid-cols-2 button { min-height: 108px; padding: 12px; }
+          #founder .grid.grid-cols-2 button p { overflow-wrap: anywhere; }
+          #founder h3 { overflow-wrap: anywhere; }
+          #founder .py-16.text-center h3 { font-size: clamp(2rem, 9vw, 3.4rem); }
+          #founder .py-16.text-center { padding-block: 56px; }
+
+          #contact { padding: 68px 16px; }
+          #contact h2 { font-size: clamp(2.5rem, 11vw, 4rem); line-height: .98; }
+          #contact .grid.gap-10 { gap: 34px; }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 > div > a,
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 > div > div { min-height: 145px; padding: 12px; border-radius: 14px; }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 h3 { font-size: 13px; }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 p:last-child { font-size: 10px; line-height: 1.45; }
+          #contact .rounded-3xl.border.border-orange-400\\/20 { padding: 20px 16px; border-radius: 22px; }
+          #contact .rounded-2xl.border.border-white\\/\\[0\\.07\\] { gap: 12px; padding: 12px; }
+          #contact .rounded-2xl.border.border-white\\/\\[0\\.07\\] > div:first-child { width: 88px; height: 88px; flex: 0 0 88px; }
+          #contact .rounded-2xl.border.border-white\\/\\[0\\.07\\] p { overflow-wrap: anywhere; }
+          #contact .mt-16.flex { gap: 16px; }
+        }
+
+        @media (max-width: 360px) {
+          nav > div { gap: 9px; font-size: 9px; }
+          nav > a:last-child { padding: 8px 10px; }
+          #top h1 { font-size: clamp(2.15rem, 10.5vw, 2.8rem); }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 { grid-template-columns: 1fr; }
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 > div > a,
+          #contact .grid.gap-3.sm\\:grid-cols-2.xl\\:grid-cols-3 > div > div { min-height: 132px; }
+        }
+
+
         @media (prefers-reduced-motion: reduce) {
           html { scroll-behavior: auto !important; }
           .program-friendly-card,.program-card-art,.program-card-image,.program-card-splatter,.program-detail,.program-chip,.program-outcome { transition:none !important; }
@@ -1340,7 +1381,7 @@ useEffect(() => {
       {/* Primary navigation */}
       <nav
         aria-label="Main navigation"
-        className="absolute left-0 top-0 z-30 flex min-h-20 w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4 sm:px-6 md:h-20 md:flex-nowrap md:px-12 md:py-0"
+        className="absolute left-0 top-0 z-30 flex min-h-20 w-full flex-wrap items-center justify-between gap-x-3 gap-y-3 px-4 py-3 sm:px-6 md:h-20 md:flex-nowrap md:px-12 md:py-0"
       >
         <a href="#top" className="flex items-center gap-3">
          <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-orange-500/40 bg-white">
@@ -1367,9 +1408,6 @@ useEffect(() => {
           </a>
           <a href="#journey" className="rounded-sm transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500">
             Find your path
-          </a>
-          <a href="#future-room" className="hidden rounded-sm transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500 sm:inline">
-            Future Room
           </a>
           <a href="#founder" className="hidden rounded-sm transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500 lg:inline">
             Our story
@@ -1428,7 +1466,7 @@ useEffect(() => {
   initial={{ opacity: 0, y: 30 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.8, delay: 0.1 }}
-  className="relative z-10 max-w-6xl text-center text-4xl font-black leading-[0.92] tracking-[-0.06em] sm:text-7xl md:text-8xl lg:text-[110px]"
+  className="relative z-10 w-full max-w-6xl break-words px-1 text-center text-[clamp(2.35rem,11vw,4.5rem)] font-black leading-[0.94] tracking-[-0.06em] sm:text-7xl md:text-8xl lg:text-[110px]"
 >
   {typedText.split("\n")[0]}
   <br />
@@ -1501,7 +1539,7 @@ useEffect(() => {
       ====================================================== */}
       <section
         id="journey"
-        className="relative border-t border-white/[0.08] px-6 py-24 md:py-32"
+        className="relative border-t border-white/[0.08] px-4 py-16 sm:px-6 md:py-32"
       >
         <div className="mx-auto max-w-4xl">
           <div className="mb-12 text-center">
@@ -1555,15 +1593,10 @@ useEffect(() => {
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <button
-                    onClick={() => {
-                      setSelectedRoomObject("door")
-                      document.getElementById("future-room")?.scrollIntoView({
-                        behavior: "smooth",
-                      })
-                    }}
+                    onClick={() => document.getElementById("programs")?.scrollIntoView({ behavior: "smooth" })}
                     className="flex items-center gap-3 rounded-full bg-orange-500 px-6 py-3.5 text-xs font-semibold text-black transition hover:bg-orange-400"
                   >
-                    Explore your next step
+                    Explore courses
                     <ArrowRight size={15} />
                   </button>
 
@@ -1737,188 +1770,12 @@ useEffect(() => {
       </section>
 
       {/* =====================================================
-          03. FUTURE ROOM
-          This is independent from the hero and survey.
-      ====================================================== */}
-      <section
-        id="future-room"
-        className="relative border-t border-white/[0.08] px-5 py-24 md:px-12 md:py-32"
-      >
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-12 text-center">
-            <SectionLabel>Explore the world of Elevate</SectionLabel>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
-              A place for every beginning.
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-white/45">
-              Take a look around. Each object represents a different
-              way to begin your journey.
-            </p>
-          </div>
-
-          {/* Room scene */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0d0d] p-3 sm:p-6">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.05),transparent_65%)]" />
-
-            <div className="relative mx-auto aspect-[1.15/1] w-full max-w-4xl sm:aspect-[1.7/1]">
-              {/* Back wall */}
-              <div className="absolute inset-x-[4%] top-[4%] h-[72%] border border-white/[0.06] bg-[#111111] shadow-[inset_0_0_100px_rgba(0,0,0,0.7)]">
-                {/* Window */}
-                <div className="absolute right-[8%] top-[12%] h-[42%] w-[27%] overflow-hidden border border-white/10 bg-[#111820]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-950/40 via-[#101820] to-[#080808]" />
-                  <div className="absolute bottom-0 left-0 right-0 h-[35%] bg-[#080b0e]" />
-                  <div className="absolute bottom-[35%] left-0 right-0 h-px bg-cyan-100/10" />
-                  <div className="absolute bottom-0 left-[30%] top-0 w-px bg-white/[0.08]" />
-                  <div className="absolute bottom-0 right-[30%] top-0 w-px bg-white/[0.08]" />
-                </div>
-
-                {/* Wall art */}
-                <div className="absolute left-[10%] top-[15%] flex h-[28%] w-[20%] items-center justify-center border border-white/[0.08] bg-[#0b0b0b]">
-                  <div className="relative h-[65%] w-[65%]">
-                    <div className="absolute bottom-0 left-[15%] h-[65%] w-[22%] bg-orange-500/70" />
-                    <div className="absolute bottom-0 left-[42%] h-[85%] w-[22%] bg-orange-500" />
-                    <div className="absolute bottom-0 left-[69%] h-[45%] w-[22%] bg-orange-500/40" />
-                  </div>
-                </div>
-
-                <div className="absolute left-[10%] top-[48%]">
-                  <p className="text-[8px] uppercase tracking-[0.3em] text-white/20">
-                    ELEVATE / 001
-                  </p>
-                  <p className="mt-2 text-[10px] tracking-[0.15em] text-white/35">
-                    A future worth building
-                  </p>
-                </div>
-              </div>
-
-              {/* Floor */}
-              <div className="absolute bottom-[4%] left-[4%] right-[4%] h-[28%] bg-[#0d0d0d] [clip-path:polygon(0_0,100%_0,88%_100%,12%_100%)]">
-                <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:50px_35px]" />
-              </div>
-
-              {/* Door */}
-              <button
-                onClick={() => setSelectedRoomObject("door")}
-                aria-label="Explore your next step"
-                className="group absolute bottom-[21%] left-[7%] z-10 h-[47%] w-[19%]"
-              >
-                <div className="absolute inset-0 border border-orange-500/20 bg-[#050505] transition group-hover:border-orange-400/60">
-                  <div className="absolute inset-[8%] border border-orange-500/20 bg-gradient-to-t from-orange-500/[0.06] to-transparent transition group-hover:from-orange-500/[0.16]" />
-                  <motion.div
-                    animate={{ opacity: [0.2, 0.5, 0.2] }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                    className="absolute bottom-0 left-1/2 h-[70%] w-[70%] -translate-x-1/2 bg-orange-500/10 blur-2xl"
-                  />
-                  <div className="absolute bottom-[8%] left-1/2 h-[70%] w-[50%] -translate-x-1/2 border border-orange-400/30" />
-                  <div className="absolute right-[15%] top-1/2 h-1.5 w-1.5 rounded-full bg-orange-400 shadow-[0_0_12px_#f97316]" />
-                </div>
-                <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.2em] text-white/35 transition group-hover:text-orange-300 sm:text-[9px]">
-                  The next step
-                </span>
-              </button>
-
-              {/* Desk */}
-              <div className="absolute bottom-[17%] left-[29%] z-10 h-[17%] w-[54%]">
-                <div className="absolute inset-x-0 top-0 h-[22%] border border-white/10 bg-[#29231f] shadow-[0_8px_20px_rgba(0,0,0,0.5)]" />
-                <div className="absolute inset-x-[2%] top-[22%] h-[60%] bg-[#171411]" />
-                <div className="absolute bottom-0 left-[7%] h-[58%] w-[5%] bg-[#100f0e]" />
-                <div className="absolute bottom-0 right-[7%] h-[58%] w-[5%] bg-[#100f0e]" />
-                <div className="absolute left-[35%] right-[35%] top-[48%] h-px bg-white/[0.08]" />
-              </div>
-
-              {/* Laptop */}
-              <button
-                onClick={() => setSelectedRoomObject("laptop")}
-                aria-label="Explore technical learning"
-                className="group absolute bottom-[34%] left-[48%] z-20 h-[25%] w-[25%]"
-              >
-                <div className="absolute bottom-[15%] left-[12%] h-[78%] w-[76%] rounded-t-md border border-white/20 bg-[#050505] transition group-hover:border-orange-400/50 group-hover:shadow-[0_0_35px_rgba(249,115,22,0.12)]">
-                  <div className="absolute inset-[6%] overflow-hidden bg-[#0b0d0e]">
-                    <div className="absolute left-[10%] top-[18%] h-1 w-[42%] bg-orange-500/70" />
-                    <div className="absolute left-[10%] top-[32%] h-1 w-[65%] bg-white/10" />
-                    <div className="absolute left-[10%] top-[44%] h-1 w-[52%] bg-white/10" />
-                    <div className="absolute bottom-[12%] left-[10%] flex gap-1">
-                      <span className="h-3 w-3 bg-orange-500/50" />
-                      <span className="h-3 w-3 bg-purple-500/40" />
-                      <span className="h-3 w-3 bg-cyan-500/40" />
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute bottom-[7%] left-0 right-0 h-[12%] rounded-b-md border border-white/10 bg-[#373431] [clip-path:polygon(8%_0,92%_0,100%_100%,0_100%)]" />
-                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.2em] text-white/35 transition group-hover:text-orange-300 sm:text-[9px]">
-                  Learn technology
-                </span>
-              </button>
-
-              {/* Book */}
-              <button
-                onClick={() => setSelectedRoomObject("book")}
-                aria-label="Explore beginner learning"
-                className="group absolute bottom-[31%] left-[35%] z-20 h-[12%] w-[12%]"
-              >
-                <div className="absolute inset-0 rotate-[-8deg] border border-white/10 bg-[#27201c] transition group-hover:rotate-[-3deg] group-hover:border-fuchsia-400/40">
-                  <div className="absolute bottom-[12%] left-[12%] right-[12%] top-[12%] border-l border-white/10">
-                    <div className="absolute left-[15%] top-[25%] h-px w-[65%] bg-fuchsia-300/30" />
-                    <div className="absolute left-[15%] top-[40%] h-px w-[50%] bg-white/15" />
-                    <div className="absolute left-[15%] top-[55%] h-px w-[60%] bg-white/15" />
-                  </div>
-                </div>
-                <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.2em] text-white/35 transition group-hover:text-fuchsia-300 sm:text-[9px]">
-                  Start from zero
-                </span>
-              </button>
-
-              {/* Compass */}
-              <button
-                onClick={() => setSelectedRoomObject("compass")}
-                aria-label="Explore career guidance"
-                className="group absolute bottom-[30%] right-[20%] z-20 flex h-[10%] w-[10%] items-center justify-center rounded-full border border-cyan-400/20 bg-[#121719] transition group-hover:border-cyan-300/60 group-hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]"
-              >
-                <Compass
-                  size={24}
-                  strokeWidth={1}
-                  className="text-cyan-300/70 transition group-hover:text-cyan-200"
-                />
-                <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[8px] uppercase tracking-[0.2em] text-white/35 transition group-hover:text-cyan-300 sm:text-[9px]">
-                  Find direction
-                </span>
-              </button>
-
-              {/* Desk lamp */}
-              <div className="pointer-events-none absolute bottom-[34%] right-[12%] z-10 h-[24%] w-[13%]">
-                <div className="absolute bottom-0 left-[30%] h-[8%] w-[40%] rounded-full bg-[#292929]" />
-                <div className="absolute bottom-[8%] left-[48%] h-[65%] w-[4%] origin-bottom rotate-[18deg] bg-[#393939]" />
-                <div className="absolute right-[8%] top-[5%] h-[22%] w-[65%] rotate-[18deg] rounded-t-full border border-white/10 bg-[#292929]" />
-                <motion.div
-                  animate={{ opacity: [0.15, 0.3, 0.15] }}
-                  transition={{ duration: 4, repeat: Infinity }}
-                  className="absolute right-0 top-[18%] h-[45%] w-[80%] rounded-full bg-orange-400/20 blur-2xl"
-                />
-              </div>
-
-              {/* Room prompt */}
-              <div className="absolute bottom-[7%] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-[9px] uppercase tracking-[0.25em] text-white/35">
-                <Lightbulb size={12} className="text-orange-400/70" />
-                Explore the room
-              </div>
-            </div>
-
-            <div className="relative mt-3 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[9px] uppercase tracking-[0.2em] text-white/25">
-              <span>Elevate Tech Center</span>
-              <span className="hidden sm:inline">A place for every beginning</span>
-              <span>Room 001</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          04. EXPLORE OUR PROGRAMS
+          03. EXPLORE OUR PROGRAMS
       ====================================================== */}
       <section id="programs" className="programs-section relative overflow-hidden border-t border-white/[0.08] px-5 py-24 md:px-12 md:py-32">
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <SectionLabel>04 / Explore our programs</SectionLabel>
+            <SectionLabel>03 / Explore our programs</SectionLabel>
             <h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Learn something. <span className="text-orange-500">Build something.</span>
             </h2>
@@ -1936,7 +1793,7 @@ useEffect(() => {
                 aria-pressed={selectedWorld === world.id}
                 aria-expanded={selectedWorld === world.id}
                 aria-controls="world-detail"
-                className={`program-friendly-card group relative min-h-[390px] cursor-pointer overflow-hidden rounded-[28px] border-2 p-8 text-left sm:p-9 ${selectedWorld === world.id ? "program-friendly-card-active" : ""}`}
+                className={`program-friendly-card group relative min-h-[340px] cursor-pointer overflow-hidden rounded-[24px] border-2 p-5 text-left sm:min-h-[390px] sm:rounded-[28px] sm:p-9 ${selectedWorld === world.id ? "program-friendly-card-active" : ""}`}
                 style={{ "--world-accent": world.accent, "--world-card": world.card, "--world-ink": world.ink }}
               >
                 <img
@@ -1948,7 +1805,7 @@ useEffect(() => {
                   className="program-card-image"
                 />
                 <div className="program-card-splatter" />
-                <div className="program-friendly-card-content flex h-full min-h-[320px] flex-col">
+                <div className="program-friendly-card-content flex h-full min-h-[290px] flex-col sm:min-h-[320px]">
                   <div className="flex items-start justify-between">
                     <span className="rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em]" style={{ borderColor: `${world.accent}55`, color: world.accent }}>
                       {world.number} / 07
@@ -2082,104 +1939,10 @@ useEffect(() => {
         </div>
       </section>
 
-            {/* Room object information panel */}
-      <AnimatePresence>
-        {activeRoomObject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedRoomObject(null)}
-            className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-3 backdrop-blur-sm sm:items-center sm:p-6"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 180, damping: 24 }}
-              onClick={(event) => event.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#111111] p-6 shadow-2xl sm:rounded-3xl sm:p-10"
-            >
-              <div
-                className="absolute right-0 top-0 h-48 w-48 rounded-full opacity-10 blur-[80px]"
-                style={{ backgroundColor: activeRoomObject.color }}
-              />
-
-              <div className="relative flex items-start justify-between">
-                <div
-                  className="flex h-12 w-12 items-center justify-center rounded-xl border"
-                  style={{
-                    color: activeRoomObject.color,
-                    borderColor: `${activeRoomObject.color}40`,
-                    backgroundColor: `${activeRoomObject.color}12`,
-                  }}
-                >
-                  <ActiveRoomIcon size={22} strokeWidth={1.5} />
-                </div>
-
-                <button
-                  onClick={() => setSelectedRoomObject(null)}
-                  aria-label="Close panel"
-                  className="rounded-full border border-white/10 p-2 text-white/45 transition hover:border-white/30 hover:text-white"
-                >
-                  <X size={17} />
-                </button>
-              </div>
-
-              <p
-                className="relative mt-8 text-[10px] uppercase tracking-[0.3em]"
-                style={{ color: activeRoomObject.color }}
-              >
-                {activeRoomObject.eyebrow}
-              </p>
-
-              <h2 className="relative mt-4 max-w-lg text-3xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl">
-                {activeRoomObject.title}
-              </h2>
-
-              <p className="relative mt-5 max-w-lg text-sm leading-7 text-white/55">
-                {activeRoomObject.description}
-              </p>
-
-              <div className="relative mt-7 flex flex-wrap gap-2">
-                {activeRoomObject.details.map((detail) => (
-                  <span
-                    key={detail}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/60"
-                  >
-                    {detail}
-                  </span>
-                ))}
-              </div>
-
-              <div className="relative mt-9 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <button
-                  onClick={() => setSelectedRoomObject(null)}
-                  className="text-left text-xs text-white/35 transition hover:text-white/70"
-                >
-                  Back to the room
-                </button>
-
-                <button
-                  onClick={() => setSelectedRoomObject("door")}
-                  className="group flex items-center justify-center gap-3 rounded-full bg-orange-500 px-6 py-3.5 text-xs font-semibold text-black transition hover:bg-orange-400"
-                >
-                  Let's find your next step
-                  <ArrowRight
-                    size={15}
-                    className="transition group-hover:translate-x-1"
-                  />
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* 05. FOUNDER */}
+      {/* 04. FOUNDER */}
       <FounderSection />
 
-      {/* 06. CONTACT */}
+      {/* 05. CONTACT */}
       <ContactSection />
 
       {/* Footer */}
